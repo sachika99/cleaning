@@ -1,0 +1,561 @@
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  transition: all 0.4s ease;
+  background: none;
+  backdrop-filter: none;
+}
+
+header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  padding: 14px 50px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  transition: color 0.4s ease;
+  letter-spacing: -0.5px;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+header.scrolled .logo {
+  color: #333;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* Hamburger Menu Button */
+.menu-button {
+  width: 48px;
+  height: 48px;
+  background: rgba(124, 58, 237, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.menu-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+  background: rgba(109, 40, 217, 0.9);
+}
+
+.menu-button span {
+  width: 24px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Menu Overlay */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Navigation Modal */
+.nav-modal {
+  position: fixed;
+  top: 80px;
+  right: 50px;
+  width: 280px;
+  background: rgba(232, 234, 246, 0.75);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 50px 30px 30px;
+  z-index: 1000;
+  animation: modalPopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  transform-origin: top right;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Close Button */
+.close-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 8px;
+  font-size: 26px;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.close-button:hover {
+  background: rgba(0, 0, 0, 0.15);
+  transform: rotate(90deg);
+}
+
+/* Navigation Content */
+.nav-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-content a {
+  padding: 16px 18px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #1f2937;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.nav-content a:hover {
+  background: rgba(124, 58, 237, 0.15);
+  color: #7c3aed;
+  transform: translateX(4px);
+}
+
+/* Large Desktop (1920px+) */
+@media (min-width: 1920px) {
+  header {
+    padding: 20px 100px;
+  }
+
+  header.scrolled {
+    padding: 16px 100px;
+  }
+
+  .logo {
+    font-size: 32px;
+  }
+
+  .menu-button {
+    width: 52px;
+    height: 52px;
+  }
+
+  .menu-button span {
+    width: 26px;
+    height: 3.5px;
+  }
+
+  .nav-modal {
+    top: 90px;
+    right: 100px;
+    width: 320px;
+    padding: 55px 35px 35px;
+  }
+
+  .nav-content a {
+    font-size: 18px;
+    padding: 18px 20px;
+  }
+}
+
+/* Desktop (1440px - 1919px) */
+@media (max-width: 1919px) and (min-width: 1440px) {
+  header {
+    padding: 18px 80px;
+  }
+
+  header.scrolled {
+    padding: 14px 80px;
+  }
+
+  .nav-modal {
+    right: 80px;
+  }
+}
+
+/* Laptop (1024px - 1439px) */
+@media (max-width: 1439px) and (min-width: 1024px) {
+  header {
+    padding: 18px 60px;
+  }
+
+  header.scrolled {
+    padding: 14px 60px;
+  }
+
+  .nav-modal {
+    right: 60px;
+  }
+}
+
+/* Tablet Landscape (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+  header {
+    padding: 16px 40px;
+  }
+
+  header.scrolled {
+    padding: 12px 40px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .menu-button {
+    width: 46px;
+    height: 46px;
+  }
+
+  .menu-button span {
+    width: 22px;
+  }
+
+  .nav-modal {
+    top: 75px;
+    right: 40px;
+    width: 260px;
+    padding: 48px 28px 28px;
+  }
+
+  .nav-content a {
+    font-size: 16px;
+    padding: 15px 17px;
+  }
+}
+
+/* Tablet Portrait (600px - 767px) */
+@media (max-width: 767px) and (min-width: 600px) {
+  header {
+    padding: 16px 30px;
+  }
+
+  header.scrolled {
+    padding: 12px 30px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .menu-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .menu-button span {
+    width: 21px;
+    height: 2.5px;
+  }
+
+  .nav-modal {
+    top: 72px;
+    right: 30px;
+    width: 250px;
+    padding: 46px 26px 26px;
+    border-radius: 18px;
+  }
+
+  .close-button {
+    width: 30px;
+    height: 30px;
+    font-size: 24px;
+    top: 14px;
+    right: 14px;
+  }
+
+  .nav-content a {
+    font-size: 16px;
+    padding: 14px 16px;
+  }
+}
+
+/* Mobile Large (480px - 599px) */
+@media (max-width: 599px) and (min-width: 480px) {
+  header {
+    padding: 14px 25px;
+  }
+
+  header.scrolled {
+    padding: 10px 25px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .menu-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .menu-button span {
+    width: 20px;
+    height: 2.5px;
+  }
+
+  .nav-modal {
+    top: 68px;
+    right: 25px;
+    width: 240px;
+    padding: 44px 24px 24px;
+    border-radius: 16px;
+  }
+
+  .close-button {
+    width: 30px;
+    height: 30px;
+    font-size: 23px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .nav-content a {
+    font-size: 15px;
+    padding: 13px 15px;
+  }
+}
+
+/* Mobile Medium (375px - 479px) */
+@media (max-width: 479px) and (min-width: 375px) {
+  header {
+    padding: 14px 20px;
+  }
+
+  header.scrolled {
+    padding: 10px 20px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-button span {
+    width: 19px;
+    height: 2.5px;
+  }
+
+  .nav-modal {
+    top: 65px;
+    right: 20px;
+    width: 230px;
+    padding: 42px 22px 22px;
+    border-radius: 16px;
+  }
+
+  .close-button {
+    width: 28px;
+    height: 28px;
+    font-size: 22px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .nav-content a {
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+}
+
+/* Mobile Small (320px - 374px) */
+@media (max-width: 374px) {
+  header {
+    padding: 12px 15px;
+  }
+
+  header.scrolled {
+    padding: 10px 15px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .menu-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .menu-button span {
+    width: 18px;
+    height: 2px;
+    gap: 4px;
+  }
+
+  .nav-modal {
+    top: 62px;
+    right: 15px;
+    width: 220px;
+    padding: 40px 20px 20px;
+    border-radius: 14px;
+  }
+
+  .close-button {
+    width: 26px;
+    height: 26px;
+    font-size: 20px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .nav-content {
+    gap: 2px;
+  }
+
+  .nav-content a {
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+}
+
+/* Extra Small Mobile (below 320px) */
+@media (max-width: 319px) {
+  header {
+    padding: 10px 12px;
+  }
+
+  header.scrolled {
+    padding: 8px 12px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .menu-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .menu-button span {
+    width: 16px;
+    height: 2px;
+    gap: 3px;
+  }
+
+  .nav-modal {
+    top: 58px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    max-width: 200px;
+    padding: 38px 18px 18px;
+    border-radius: 14px;
+  }
+
+  .close-button {
+    width: 24px;
+    height: 24px;
+    font-size: 18px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .nav-content {
+    gap: 2px;
+  }
+
+  .nav-content a {
+    font-size: 13px;
+    padding: 10px 10px;
+  }
+}
+
+/* Landscape Mode Adjustments for Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .nav-modal {
+    top: 60px;
+    padding: 35px 20px 20px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+
+  .nav-content a {
+    padding: 10px 14px;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .menu-button:hover {
+    transform: none;
+  }
+
+  .close-button:hover {
+    transform: none;
+  }
+
+  .nav-content a:hover {
+    transform: none;
+  }
+
+  /* Increase tap targets for mobile */
+  .menu-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .close-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav-content a {
+    min-height: 44px;
+  }
+}
